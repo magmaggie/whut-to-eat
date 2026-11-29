@@ -125,7 +125,7 @@
       <p class="text-xs text-slate-500">個人專屬美食轉盤</p>
     </div>
     <div id="current-period-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
-      午餐時段
+      HKT 午餐時段
     </div>
   </header>
 
@@ -193,10 +193,20 @@
         </div>
       </div>
 
-      <label class="flex items-center justify-between pt-1 border-t border-slate-100 cursor-pointer">
-        <span class="text-xs text-slate-600">排除近 3 日食過嘅食物</span>
-        <input type="checkbox" id="filter-exclude-recent" onchange="renderWheel()" class="w-4 h-4 accent-orange-500 rounded" />
-      </label>
+      <div class="space-y-2 pt-1.5 border-t border-slate-100">
+        <label class="flex items-center justify-between cursor-pointer">
+          <div>
+            <span class="text-xs font-semibold text-slate-700">🟢 只顯示營業中餐廳（香港時間）</span>
+            <span id="wheel-hkt-clock" class="block text-[10px] text-slate-400">依目前香港時間自動排除已收舖餐廳</span>
+          </div>
+          <input type="checkbox" id="filter-open-now" onchange="renderWheel()" class="w-4 h-4 accent-emerald-600 rounded" />
+        </label>
+
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-xs text-slate-600">排除近 3 日食過嘅食物</span>
+          <input type="checkbox" id="filter-exclude-recent" onchange="renderWheel()" class="w-4 h-4 accent-orange-500 rounded" />
+        </label>
+      </div>
     </section>
 
     <!-- 臨時候選名單 / PK 模式摺疊區 -->
@@ -256,6 +266,10 @@
         </select>
         <input type="text" id="menu-search" oninput="renderMenuTab()" placeholder="🔍 搜尋餐廳或菜式..." class="col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs" />
       </div>
+      <label class="flex items-center justify-between pt-1.5 border-t border-slate-100 cursor-pointer">
+        <span id="menu-open-now-label" class="text-xs font-semibold text-slate-700">🟢 只顯示營業中（香港時間）</span>
+        <input type="checkbox" id="menu-open-now-only" onchange="renderMenuTab()" class="w-4 h-4 accent-emerald-600 rounded" />
+      </label>
     </div>
 
     <div id="menu-restaurant-list" class="space-y-3"></div>
@@ -298,8 +312,16 @@
       <!-- 餐廳營業時間、點餐網址 + QR Code 掃描 -->
       <div class="pt-1 border-t border-slate-100 space-y-2.5">
         <div>
-          <label class="block text-[11px] text-slate-400 mb-1">⏰ 餐廳營業時間（選填，自動同步整間餐廳）</label>
-          <input type="text" id="manual-open-hours" placeholder="例如：07:00 - 22:00 / 11:30-15:00, 18:00-22:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-400" />
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[11px] text-slate-400">⏰ 餐廳營業時間（香港時間，如 07:00 - 22:00）</label>
+          </div>
+          <input type="text" id="manual-open-hours" placeholder="例如：07:00 - 22:00 或 11:30-15:00, 18:00-22:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-orange-400" />
+          <div class="flex flex-wrap gap-1 mt-1.5">
+            <button type="button" onclick="setHoursPreset('manual-open-hours', '07:00 - 22:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">07:00-22:00</button>
+            <button type="button" onclick="setHoursPreset('manual-open-hours', '11:30 - 22:30')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">11:30-22:30</button>
+            <button type="button" onclick="setHoursPreset('manual-open-hours', '12:00 - 01:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">12:00-01:00(宵夜)</button>
+            <button type="button" onclick="setHoursPreset('manual-open-hours', '24小時')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">24小時</button>
+          </div>
         </div>
 
         <div>
@@ -593,8 +615,14 @@
       </div>
 
       <div>
-        <label class="block text-[11px] text-slate-400 mb-1">⏰ 餐廳營業時間（同步更新整間餐廳）</label>
+        <label class="block text-[11px] text-slate-400 mb-1">⏰ 餐廳營業時間（香港時間，同步更新整間餐廳）</label>
         <input type="text" id="edit-open-hours" placeholder="例如：07:00 - 22:00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+        <div class="flex flex-wrap gap-1 mt-1">
+          <button type="button" onclick="setHoursPreset('edit-open-hours', '07:00 - 22:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">07:00-22:00</button>
+          <button type="button" onclick="setHoursPreset('edit-open-hours', '11:30 - 22:30')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">11:30-22:30</button>
+          <button type="button" onclick="setHoursPreset('edit-open-hours', '12:00 - 01:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">12:00-01:00</button>
+          <button type="button" onclick="setHoursPreset('edit-open-hours', '24小時')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">24小時</button>
+        </div>
       </div>
 
       <div>
@@ -739,7 +767,6 @@
       districts.unshift(DEFAULT_DISTRICT_PREF);
     }
 
-    // 兼容舊資料欄位並補齊 openHours、orderUrl 與 menuText
     foods = foods.map(f => {
       if (!Array.isArray(f.districts)) {
         f.districts = f.district ? [f.district] : ['其他'];
@@ -784,13 +811,121 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    // ==================== 香港時間 (Asia/Hong_Kong) 與營業時間智能解析 ====================
+    function getHongKongTimeInfo() {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Hong_Kong',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const weekdayStr = parts.find(p => p.type === 'weekday')?.value || 'Mon';
+        let hour = parseInt(parts.find(p => p.type === 'hour')?.value || '12', 10);
+        if (hour === 24) hour = 0;
+        const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const dayIndex = dayMap[weekdayStr] ?? now.getDay();
+        const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+        return { hour, minute, totalMinutes: hour * 60 + minute, dayIndex, timeStr };
+      } catch (e) {
+        const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const hkDate = new Date(utcMs + 8 * 3600000);
+        const hour = hkDate.getHours();
+        const minute = hkDate.getMinutes();
+        const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+        return { hour, minute, totalMinutes: hour * 60 + minute, dayIndex: hkDate.getDay(), timeStr };
+      }
+    }
+
     function detectCurrentPeriod() {
-      const hr = new Date().getHours();
-      if (hr >= 6 && hr < 11) return '早餐';
-      if (hr >= 11 && hr < 14) return '午餐';
-      if (hr >= 14 && hr < 18) return '下午茶';
-      if (hr >= 18 && hr < 22) return '晚餐';
+      const { hour } = getHongKongTimeInfo();
+      if (hour >= 6 && hour < 11) return '早餐';
+      if (hour >= 11 && hour < 14) return '午餐';
+      if (hour >= 14 && hour < 18) return '下午茶';
+      if (hour >= 18 && hour < 22) return '晚餐';
       return '宵夜';
+    }
+
+    function updateHongKongClockUI() {
+      const hk = getHongKongTimeInfo();
+      const period = detectCurrentPeriod();
+      const badge = document.getElementById('current-period-badge');
+      if (badge) badge.textContent = `HKT ${hk.timeStr} · ${period}`;
+
+      const wheelClock = document.getElementById('wheel-hkt-clock');
+      if (wheelClock) wheelClock.textContent = `現時香港時間 ${hk.timeStr}（自動排除已收舖或落場中餐廳）`;
+
+      const menuLabel = document.getElementById('menu-open-now-label');
+      if (menuLabel) menuLabel.textContent = `🟢 只顯示營業中（香港時間 ${hk.timeStr}）`;
+    }
+
+    // 回傳狀態：{ status: 'open' | 'closed' | 'unknown', label: string }
+    function evaluateRestaurantOpenStatus(openHoursStr) {
+      const raw = (openHoursStr || '').trim();
+      if (!raw) return { status: 'unknown', label: '⚪ 未設時間' };
+
+      const hk = getHongKongTimeInfo();
+      const normalized = raw
+        .replace(/：/g, ':')
+        .replace(/[–—~～至到]/g, '-')
+        .replace(/；/g, ';')
+        .replace(/，/g, ',');
+
+      // 檢查休息日（例如：星期一休息、逢週二休、週日公休）
+      const dayChars = ['日', '一', '二', '三', '四', '五', '六'];
+      const todayChar = dayChars[hk.dayIndex];
+      const closedDayRegex = new RegExp(`(?:星期|週|周)[${dayChars.join('')}\\s、,]*${todayChar}[${dayChars.join('')}\\s、,]*[休公]`);
+      if (closedDayRegex.test(normalized) || normalized.includes('今日休息')) {
+        return { status: 'closed', label: '🔴 今日休息' };
+      }
+
+      if (/24\s*小時|24\s*hours?|24\s*hr|全日營業/i.test(normalized)) {
+        return { status: 'open', label: '🟢 24小時營業' };
+      }
+
+      // 擷取所有 HH:MM - HH:MM 時段（支援多時段及跨午夜如 18:00 - 02:00）
+      const rangeRegex = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g;
+      let match;
+      let foundAnyRange = false;
+      let isOpenNow = false;
+
+      while ((match = rangeRegex.exec(normalized)) !== null) {
+        foundAnyRange = true;
+        const startMin = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+        let endMin = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+        if (endMin === 0) endMin = 24 * 60; // 00:00 視為 24:00
+
+        if (endMin > startMin) {
+          // 同一日內時段，例如 07:00 - 22:00
+          if (hk.totalMinutes >= startMin && hk.totalMinutes < endMin) {
+            isOpenNow = true;
+            break;
+          }
+        } else if (endMin < startMin) {
+          // 跨午夜宵夜時段，例如 18:00 - 02:00
+          if (hk.totalMinutes >= startMin || hk.totalMinutes < endMin) {
+            isOpenNow = true;
+            break;
+          }
+        }
+      }
+
+      if (!foundAnyRange) {
+        return { status: 'unknown', label: '⚪ 自訂時段' };
+      }
+
+      return isOpenNow
+        ? { status: 'open', label: '🟢 營業中' }
+        : { status: 'closed', label: '🔴 已收舖 / 落場' };
+    }
+
+    function setHoursPreset(inputId, val) {
+      const el = document.getElementById(inputId);
+      if (el) el.value = val;
     }
 
     // ==================== 自訂地區與食物類型排序 ====================
@@ -1016,7 +1151,8 @@
 
     // ==================== 初始化與分頁切換 ====================
     function initApp() {
-      document.getElementById('current-period-badge').textContent = detectCurrentPeriod() + '時段';
+      updateHongKongClockUI();
+      setInterval(updateHongKongClockUI, 30000);
       renderCategoryUI();
       renderDistrictPills();
       refreshDistrictDropdown(true);
@@ -1046,6 +1182,7 @@
     }
 
     function switchTab(tabName) {
+      updateHongKongClockUI();
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
 
@@ -1101,6 +1238,7 @@
       document.getElementById('filter-period').value = 'ALL';
       document.getElementById('filter-price').value = '9999';
       document.getElementById('filter-rating').value = '1';
+      document.getElementById('filter-open-now').checked = false;
       document.getElementById('filter-exclude-recent').checked = false;
       filterState.category = 'ALL';
       filterState.mood = 'ALL';
@@ -1178,8 +1316,15 @@
       const period = document.getElementById('filter-period').value;
       const maxPrice = Number(document.getElementById('filter-price').value);
       const minRating = Number(document.getElementById('filter-rating').value);
+      const openNowOnly = document.getElementById('filter-open-now').checked;
       const excludeRecent = document.getElementById('filter-exclude-recent').checked;
       const threeDaysAgo = Date.now() - 3 * 24 * 60 * 60 * 1000;
+
+      // 整合每間餐廳嘅營業時間（避免同餐廳只有部分菜式有填時間）
+      const restHoursMap = {};
+      foods.forEach(f => {
+        if (f.openHours && !restHoursMap[f.restaurant]) restHoursMap[f.restaurant] = f.openHours;
+      });
 
       return foods.filter(item => {
         if (item.hidden) return false;
@@ -1189,6 +1334,11 @@
         if (filterState.mood !== 'ALL' && item.mood !== filterState.mood) return false;
         if (item.price > maxPrice) return false;
         if (item.rating < minRating) return false;
+        if (openNowOnly) {
+          const hoursStr = item.openHours || restHoursMap[item.restaurant] || '';
+          const openInfo = evaluateRestaurantOpenStatus(hoursStr);
+          if (openInfo.status === 'closed') return false;
+        }
         if (excludeRecent && item.lastEaten && item.lastEaten > threeDaysAgo) return false;
         return true;
       });
@@ -1228,7 +1378,7 @@
         ctx.textAlign = 'center';
         ctx.fillText('暫無可抽選項', cx, cy - 10);
         ctx.font = '20px sans-serif';
-        ctx.fillText('請剔選候選食物或新增菜式', cx, cy + 28);
+        ctx.fillText('請剔選候選食物或放寬篩選', cx, cy + 28);
         return;
       }
 
@@ -1323,7 +1473,8 @@
       document.getElementById('modal-restaurant').textContent = `${item.restaurant} · ${(item.districts || []).join('/')}`;
       const hoursEl = document.getElementById('modal-open-hours');
       if (item.openHours) {
-        hoursEl.textContent = `⏰ 營業時間：${item.openHours}`;
+        const openStatus = evaluateRestaurantOpenStatus(item.openHours);
+        hoursEl.textContent = `⏰ ${item.openHours}（${openStatus.label.replace(/^[^\s]+\s/, '')}）`;
         hoursEl.classList.remove('hidden');
       } else {
         hoursEl.classList.add('hidden');
@@ -1369,6 +1520,7 @@
       const container = document.getElementById('menu-restaurant-list');
       const distFilter = document.getElementById('menu-district-filter').value;
       const kw = (document.getElementById('menu-search').value || '').trim().toLowerCase();
+      const openNowOnly = document.getElementById('menu-open-now-only').checked;
 
       const groups = {};
       foods.forEach(item => {
@@ -1379,6 +1531,13 @@
       const entries = Object.entries(groups).filter(([restName, items]) => {
         const restDistricts = [...new Set(items.flatMap(i => i.districts || []))];
         if (distFilter !== 'ALL' && !restDistricts.includes(distFilter)) return false;
+
+        if (openNowOnly) {
+          const openHours = items.find(i => i.openHours)?.openHours || '';
+          const openInfo = evaluateRestaurantOpenStatus(openHours);
+          if (openInfo.status === 'closed') return false;
+        }
+
         if (!kw) return true;
         return restName.toLowerCase().includes(kw) ||
           restDistricts.some(d => d.toLowerCase().includes(kw)) ||
@@ -1392,7 +1551,7 @@
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 space-y-2">
             <div class="text-3xl">📖</div>
             <div class="text-xs font-bold text-slate-600">暫無符合條件嘅餐廳</div>
-            <div class="text-[11px] text-slate-400">可切換頂部地區篩選，或去「➕ 新增美食」建立餐廳！</div>
+            <div class="text-[11px] text-slate-400">可放寬地區或關閉「只顯示營業中」篩選！</div>
           </div>
         `;
         return;
@@ -1401,18 +1560,26 @@
       container.innerHTML = entries.map(([restName, items]) => {
         const restDistricts = [...new Set(items.flatMap(i => i.districts || []))].join(' / ');
         const openHours = items.find(i => i.openHours)?.openHours || '';
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
+        const statusBadgeStyle = openInfo.status === 'open'
+          ? 'background-color:#ecfdf5;color:#047857;'
+          : openInfo.status === 'closed'
+            ? 'background-color:#fff1f2;color:#be123c;'
+            : 'background-color:#f1f5f9;color:#64748b;';
+
         const orderUrl = items.find(i => i.orderUrl)?.orderUrl || '';
         const menuText = items.find(i => i.menuText)?.menuText || '';
         const escapedRest = escapeHtml(restName);
         const previewDishNames = items.slice(0, 3).map(i => `${i.name} ($${i.price})`).join(' · ');
 
         return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3 ${openInfo.status === 'closed' ? 'opacity-75' : ''}">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <h3 class="text-sm font-black text-slate-900">${escapedRest}</h3>
-                  ${orderUrl ? '<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">📱 支援手機點餐</span>' : ''}
+                  <span style="${statusBadgeStyle}" class="px-1.5 py-0.5 rounded text-[10px] font-bold">${openInfo.label}</span>
+                  ${orderUrl ? '<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-bold">📱 支援手機點餐</span>' : ''}
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">📍 ${escapeHtml(restDistricts)} · 收錄 ${items.length} 款菜式</p>
                 ${openHours ? `<p class="text-[11px] font-semibold text-blue-600 mt-0.5">⏰ ${escapeHtml(openHours)}</p>` : ''}
@@ -1454,7 +1621,8 @@
 
       const hoursEl = document.getElementById('view-menu-hours');
       if (openHours) {
-        hoursEl.textContent = `⏰ 營業時間：${openHours}`;
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
+        hoursEl.textContent = `⏰ ${openHours}（${openInfo.label}）`;
         hoursEl.classList.remove('hidden');
       } else {
         hoursEl.classList.add('hidden');
@@ -1842,12 +2010,16 @@
         const allHidden = items.every(i => i.hidden);
         const restDistricts = [...new Set(items.flatMap(i => i.districts || []))].join(' / ');
         const openHours = items.find(i => i.openHours)?.openHours || '';
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
         const escapedRest = escapeHtml(restName);
         return `
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 space-y-2.5">
             <div class="flex items-start justify-between border-b border-slate-100 pb-2 gap-2">
               <div>
-                <div class="text-sm font-bold text-slate-800">${escapedRest}</div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold text-slate-800">${escapedRest}</span>
+                  ${openHours ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${openInfo.status === 'open' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${openInfo.label}</span>` : ''}
+                </div>
                 <div class="text-[11px] text-slate-400 mt-0.5">📍 ${escapeHtml(restDistricts)} · ${items.length} 款食物</div>
                 ${openHours ? `<div class="text-[11px] font-medium text-blue-600 mt-0.5">⏰ ${escapeHtml(openHours)}</div>` : ''}
               </div>

@@ -732,4 +732,2084 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2 pt-1">
-        <button type="button" onclick="close
+        <button type="button" onclick="closeEditModal()" style="background-color:#f1f5f9;color:#475569;" class="py-2.5 rounded-xl text-xs font-bold">取消</button>
+        <button type="button" onclick="saveEditedFood()" style="background-color:#ea580c;color:#ffffff;" class="py-2.5 rounded-xl text-xs font-bold">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 E2: 餐廳資料編輯視窗（支援純餐廳編輯） ==================== -->
+  <div id="edit-rest-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h3 class="text-sm font-black text-slate-900">🏪 編輯餐廳資料</h3>
+        <button type="button" onclick="closeEditRestModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-rest-original-name" />
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">餐廳名稱 *</label>
+        <input type="text" id="edit-rest-name" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium" />
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">分店地區 *</label>
+        <div id="edit-rest-district-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">人均預算 ($)</label>
+          <input type="number" id="edit-rest-avg-price" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">餐廳星級</label>
+          <select id="edit-rest-rating" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">⏰ 營業時間（香港時間）</label>
+        <input type="text" id="edit-rest-open-hours" placeholder="例如：07:00 - 22:00" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+        <div class="flex flex-wrap gap-1 mt-1">
+          <button type="button" onclick="setHoursPreset('edit-rest-open-hours', '07:00 - 22:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">07:00-22:00</button>
+          <button type="button" onclick="setHoursPreset('edit-rest-open-hours', '11:30 - 22:30')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">11:30-22:30</button>
+          <button type="button" onclick="setHoursPreset('edit-rest-open-hours', '12:00 - 01:00')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">12:00-01:00</button>
+          <button type="button" onclick="setHoursPreset('edit-rest-open-hours', '24小時')" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">24小時</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">手機落單連結</label>
+        <div class="flex gap-1.5">
+          <input type="url" id="edit-rest-order-url" placeholder="https://..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+          <button type="button" onclick="openQrScanner('edit-rest-order-url')" class="shrink-0 px-2.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+            📷 掃描 QR
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">餐廳餐牌備註</label>
+        <textarea id="edit-rest-menu-text" rows="2" placeholder="輸入餐牌內容或套餐價目..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs"></textarea>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="closeEditRestModal()" style="background-color:#f1f5f9;color:#475569;" class="py-2.5 rounded-xl text-xs font-bold">取消</button>
+        <button type="button" onclick="saveEditedRestaurant()" style="background-color:#ea580c;color:#ffffff;" class="py-2.5 rounded-xl text-xs font-bold">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 F: 睇餐牌視窗 ==================== -->
+  <div id="view-menu-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-5">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl max-h-[82vh] flex flex-col">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 id="view-menu-title" class="text-base font-black text-slate-900">餐廳餐牌</h3>
+          <p id="view-menu-districts" class="text-[11px] text-slate-400 mt-0.5">📍 地區</p>
+          <p id="view-menu-hours" class="hidden text-[11px] font-semibold text-blue-600 mt-0.5">⏰ 營業時間</p>
+        </div>
+        <button type="button" onclick="closeViewMenuModal()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-3 pr-1 flex-1">
+        <div id="view-menu-note-box" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 space-y-1">
+          <div class="text-[11px] font-bold text-amber-800">📝 餐牌備註 / 套餐資訊</div>
+          <p id="view-menu-note-text" class="text-xs text-slate-700 whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-slate-500">🍽️ 已收錄菜式與價目</div>
+          <div id="view-menu-items" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-100">
+        <button type="button" onclick="closeViewMenuModal()" style="background-color:#f1f5f9;color:#475569;" class="py-2.5 rounded-xl text-xs font-bold">關閉</button>
+        <button type="button" id="view-menu-order-btn" style="background-color:#ea580c;color:#ffffff;" class="py-2.5 rounded-xl text-xs font-bold">🚀 開始點餐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 G: 相機 QR Code 掃描器 ==================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 flex items-center justify-center p-5">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-center">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-slate-900">📷 對準餐廳落單 QR Code</h3>
+        <button type="button" onclick="closeQrScanner()" class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 text-xs font-bold">✕</button>
+      </div>
+      <div id="qr-reader" class="w-full overflow-hidden rounded-2xl bg-slate-900 min-h-[240px]"></div>
+      <p class="text-[11px] text-slate-400">掃描成功後會自動填入點餐連結並關閉鏡頭</p>
+      <button type="button" onclick="closeQrScanner()" style="background-color:#f1f5f9;color:#475569;" class="w-full py-2.5 rounded-xl text-xs font-bold">取消掃描</button>
+    </div>
+  </div>
+
+  <!-- ==================== 底部四頁導航列 ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 h-16 pb-1">
+    <button type="button" onclick="switchTab('wheel')" id="nav-wheel" style="color:#ea580c;" class="nav-btn flex flex-col items-center justify-center">
+      <span class="text-lg">🎯</span>
+      <span class="text-[11px] font-bold mt-0.5">今日食咩</span>
+    </button>
+    <button type="button" onclick="switchTab('menu')" id="nav-menu" style="color:#94a3b8;" class="nav-btn flex flex-col items-center justify-center">
+      <span class="text-lg">📖</span>
+      <span class="text-[11px] font-medium mt-0.5">餐牌點餐</span>
+    </button>
+    <button type="button" onclick="switchTab('add')" id="nav-add" style="color:#94a3b8;" class="nav-btn flex flex-col items-center justify-center">
+      <span class="text-lg">➕</span>
+      <span class="text-[11px] font-medium mt-0.5">新增</span>
+    </button>
+    <button type="button" onclick="switchTab('library')" id="nav-library" style="color:#94a3b8;" class="nav-btn flex flex-col items-center justify-center">
+      <span class="text-lg">📋</span>
+      <span class="text-[11px] font-medium mt-0.5">美食庫</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== 安全儲存層 ====================
+    const memoryFallback = {};
+    function safeGetItem(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (e) { return memoryFallback[key] !== undefined ? memoryFallback[key] : null; }
+    }
+    function safeSetItem(key, val) {
+      memoryFallback[key] = val;
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 2800);
+    }
+
+    const STORAGE_KEYS = {
+      FOODS: 'my_food_wheel_foods_v5',
+      RESTAURANTS: 'my_food_wheel_restaurants_v6',
+      CATEGORIES: 'my_food_wheel_categories_v5',
+      CAT_ICONS: 'my_food_wheel_cat_icons_v5',
+      DISTRICTS: 'my_food_wheel_districts_v5'
+    };
+
+    const DEFAULT_DISTRICT_PREF = '將軍澳';
+    const DEFAULT_CATEGORIES = ['飯', '粥', '粉麵', '麵包', '意粉', '其他'];
+    const DEFAULT_ICONS = { '飯': '🍚', '粥': '🥣', '粉麵': '🍜', '麵包': '🥪', '意粉': '🍝', '其他': '🍱' };
+    const DEFAULT_DISTRICTS = ['將軍澳', '九龍塘', '觀塘', '旺角', '銅鑼灣', '尖沙咀', '沙田'];
+
+    let foods = [];
+    let restaurants = [];
+    let categories = [...DEFAULT_CATEGORIES];
+    let categoryIcons = { ...DEFAULT_ICONS };
+    let districts = [...DEFAULT_DISTRICTS];
+
+    try { foods = JSON.parse(safeGetItem(STORAGE_KEYS.FOODS) || '[]'); } catch (e) { foods = []; }
+    try { restaurants = JSON.parse(safeGetItem(STORAGE_KEYS.RESTAURANTS) || '[]'); } catch (e) { restaurants = []; }
+    try {
+      const savedCats = JSON.parse(safeGetItem(STORAGE_KEYS.CATEGORIES) || 'null');
+      if (Array.isArray(savedCats) && savedCats.length > 0) categories = savedCats;
+    } catch (e) {}
+    try {
+      const savedIcons = JSON.parse(safeGetItem(STORAGE_KEYS.CAT_ICONS) || 'null');
+      if (savedIcons && typeof savedIcons === 'object') categoryIcons = { ...DEFAULT_ICONS, ...savedIcons };
+    } catch (e) {}
+    try {
+      const savedDists = JSON.parse(safeGetItem(STORAGE_KEYS.DISTRICTS) || 'null');
+      if (Array.isArray(savedDists) && savedDists.length > 0) districts = savedDists;
+    } catch (e) {}
+
+    if (!districts.includes(DEFAULT_DISTRICT_PREF)) {
+      districts.unshift(DEFAULT_DISTRICT_PREF);
+    }
+
+    // 兼容舊資料欄位並自動同步建立獨立餐廳庫
+    foods = foods.map(f => {
+      if (!Array.isArray(f.districts)) f.districts = f.district ? [f.district] : ['其他'];
+      if (typeof f.openHours !== 'string') f.openHours = '';
+      if (typeof f.orderUrl !== 'string') f.orderUrl = '';
+      if (typeof f.menuText !== 'string') f.menuText = '';
+      return f;
+    });
+
+    function syncRestaurantsFromFoods() {
+      const restMap = new Map();
+      restaurants.forEach(r => {
+        if (r && r.name) {
+          restMap.set(r.name, {
+            id: r.id || ('rest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+            name: r.name,
+            districts: Array.isArray(r.districts) && r.districts.length ? r.districts : ['其他'],
+            avgPrice: Number(r.avgPrice) || 60,
+            rating: Number(r.rating) || 4,
+            openHours: r.openHours || '',
+            orderUrl: r.orderUrl || '',
+            menuText: r.menuText || '',
+            hidden: Boolean(r.hidden),
+            lastVisited: r.lastVisited || null
+          });
+        }
+      });
+
+      foods.forEach(f => {
+        if (!f.restaurant) return;
+        if (!restMap.has(f.restaurant)) {
+          const sameRestFoods = foods.filter(item => item.restaurant === f.restaurant);
+          const avgP = Math.round(sameRestFoods.reduce((s, i) => s + (Number(i.price) || 50), 0) / sameRestFoods.length);
+          const avgR = Math.round(sameRestFoods.reduce((s, i) => s + (Number(i.rating) || 4), 0) / sameRestFoods.length);
+          restMap.set(f.restaurant, {
+            id: 'rest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            name: f.restaurant,
+            districts: [...new Set(sameRestFoods.flatMap(i => i.districts || []))],
+            avgPrice: avgP || 50,
+            rating: avgR || 4,
+            openHours: sameRestFoods.find(i => i.openHours)?.openHours || '',
+            orderUrl: sameRestFoods.find(i => i.orderUrl)?.orderUrl || '',
+            menuText: sameRestFoods.find(i => i.menuText)?.menuText || '',
+            hidden: sameRestFoods.every(i => i.hidden),
+            lastVisited: sameRestFoods.reduce((maxT, i) => Math.max(maxT, i.lastEaten || 0), 0) || null
+          });
+        } else {
+          const existing = restMap.get(f.restaurant);
+          if (f.districts && f.districts.length) {
+            existing.districts = [...new Set([...existing.districts, ...f.districts])];
+          }
+          if (!existing.openHours && f.openHours) existing.openHours = f.openHours;
+          if (!existing.orderUrl && f.orderUrl) existing.orderUrl = f.orderUrl;
+          if (!existing.menuText && f.menuText) existing.menuText = f.menuText;
+        }
+      });
+
+      restaurants = Array.from(restMap.values());
+    }
+
+    syncRestaurantsFromFoods();
+
+    let wheelMode = 'dish'; // 'dish' | 'restaurant'
+    let addEntryType = 'restaurant_only'; // 'restaurant_only' | 'with_dish'
+    let filterState = { category: 'ALL', mood: 'ALL' };
+    let tempExcludedIds = new Set();
+    let candidateDrawerOpen = false;
+    let smartPasteOpen = false;
+    let sortDrawerOpen = false;
+    let selectedAddDistricts = [];
+    let selectedEditDistricts = [];
+    let selectedEditRestDistricts = [];
+    let restaurantInputMode = 'new';
+    let currentRotation = 0;
+    let isSpinning = false;
+    let selectedWinner = null;
+    let libraryView = 'restaurant';
+    let chosenEmoji = '🍴';
+    let html5QrScanner = null;
+    let qrTargetInputId = null;
+
+    const WHEEL_COLORS = [
+      '#FF6B6B', '#FF9F43', '#FECA57', '#1DD1A1',
+      '#48DBFB', '#54A0FF', '#5F27CD', '#FF9FF3',
+      '#00D2D3', '#EE5253', '#10AC84', '#2E86DE'
+    ];
+
+    function saveAllData() {
+      safeSetItem(STORAGE_KEYS.FOODS, JSON.stringify(foods));
+      safeSetItem(STORAGE_KEYS.RESTAURANTS, JSON.stringify(restaurants));
+      safeSetItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+      safeSetItem(STORAGE_KEYS.CAT_ICONS, JSON.stringify(categoryIcons));
+      safeSetItem(STORAGE_KEYS.DISTRICTS, JSON.stringify(districts));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ==================== 香港時間 (Asia/Hong_Kong) 與營業時間智能解析 ====================
+    function getHongKongTimeInfo() {
+      const now = new Date();
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Hong_Kong',
+          weekday: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+
+        const weekdayStr = parts.find(p => p.type === 'weekday')?.value || 'Mon';
+        let hour = parseInt(parts.find(p => p.type === 'hour')?.value || '12', 10);
+        if (hour === 24) hour = 0;
+        const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+        const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+        const dayIndex = dayMap[weekdayStr] ?? now.getDay();
+        const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+        return { hour, minute, totalMinutes: hour * 60 + minute, dayIndex, timeStr };
+      } catch (e) {
+        const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const hkDate = new Date(utcMs + 8 * 3600000);
+        const hour = hkDate.getHours();
+        const minute = hkDate.getMinutes();
+        const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+        return { hour, minute, totalMinutes: hour * 60 + minute, dayIndex: hkDate.getDay(), timeStr };
+      }
+    }
+
+    function detectCurrentPeriod() {
+      const { hour } = getHongKongTimeInfo();
+      if (hour >= 6 && hour < 11) return '早餐';
+      if (hour >= 11 && hour < 14) return '午餐';
+      if (hour >= 14 && hour < 18) return '下午茶';
+      if (hour >= 18 && hour < 22) return '晚餐';
+      return '宵夜';
+    }
+
+    function applyAutoPeriodSelection() {
+      const autoCheck = document.getElementById('filter-auto-period');
+      const periodSelect = document.getElementById('filter-period');
+      const hintEl = document.getElementById('auto-period-hint');
+      if (!autoCheck || !periodSelect) return;
+
+      if (autoCheck.checked) {
+        const currentPeriod = detectCurrentPeriod();
+        periodSelect.value = currentPeriod;
+        if (hintEl) hintEl.textContent = `已自動按香港時間鎖定「${currentPeriod}」時段（可手動更改）`;
+      } else {
+        if (hintEl) hintEl.textContent = '已關閉自動跟隨，可自由選擇任何時段';
+      }
+    }
+
+    function toggleAutoPeriod() {
+      const autoCheck = document.getElementById('filter-auto-period');
+      if (autoCheck.checked) {
+        applyAutoPeriodSelection();
+        showToast(`已按香港時間自動切換至「${detectCurrentPeriod()}」時段`);
+      } else {
+        document.getElementById('filter-period').value = 'ALL';
+        document.getElementById('auto-period-hint').textContent = '已關閉自動跟隨，可自由選擇任何時段';
+      }
+      renderWheel();
+    }
+
+    function onManualPeriodChange() {
+      const autoCheck = document.getElementById('filter-auto-period');
+      if (autoCheck && autoCheck.checked) {
+        autoCheck.checked = false;
+        document.getElementById('auto-period-hint').textContent = '已切換為手動揀選時段';
+      }
+      renderWheel();
+    }
+
+    function updateHongKongClockUI() {
+      const hk = getHongKongTimeInfo();
+      const period = detectCurrentPeriod();
+      const badge = document.getElementById('current-period-badge');
+      if (badge) badge.textContent = `HKT ${hk.timeStr} · ${period}`;
+
+      const wheelClock = document.getElementById('wheel-hkt-clock');
+      if (wheelClock) wheelClock.textContent = `現時香港時間 ${hk.timeStr}（自動排除已收舖或落場中餐廳）`;
+
+      const menuLabel = document.getElementById('menu-open-now-label');
+      if (menuLabel) menuLabel.textContent = `🟢 只顯示營業中（香港時間 ${hk.timeStr}）`;
+
+      const autoCheck = document.getElementById('filter-auto-period');
+      if (autoCheck && autoCheck.checked) {
+        applyAutoPeriodSelection();
+      }
+    }
+
+    function evaluateRestaurantOpenStatus(openHoursStr) {
+      const raw = (openHoursStr || '').trim();
+      if (!raw) return { status: 'unknown', label: '⚪ 未設時間' };
+
+      const hk = getHongKongTimeInfo();
+      const normalized = raw
+        .replace(/：/g, ':')
+        .replace(/[–—~～至到]/g, '-')
+        .replace(/；/g, ';')
+        .replace(/，/g, ',');
+
+      const dayChars = ['日', '一', '二', '三', '四', '五', '六'];
+      const todayChar = dayChars[hk.dayIndex];
+      const closedDayRegex = new RegExp(`(?:星期|週|周)[${dayChars.join('')}\\s、,]*${todayChar}[${dayChars.join('')}\\s、,]*[休公]`);
+      if (closedDayRegex.test(normalized) || normalized.includes('今日休息')) {
+        return { status: 'closed', label: '🔴 今日休息' };
+      }
+
+      if (/24\s*小時|24\s*hours?|24\s*hr|全日營業/i.test(normalized)) {
+        return { status: 'open', label: '🟢 24小時營業' };
+      }
+
+      const rangeRegex = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g;
+      let match;
+      let foundAnyRange = false;
+      let isOpenNow = false;
+
+      while ((match = rangeRegex.exec(normalized)) !== null) {
+        foundAnyRange = true;
+        const startMin = parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+        let endMin = parseInt(match[3], 10) * 60 + parseInt(match[4], 10);
+        if (endMin === 0) endMin = 24 * 60;
+
+        if (endMin > startMin) {
+          if (hk.totalMinutes >= startMin && hk.totalMinutes < endMin) {
+            isOpenNow = true;
+            break;
+          }
+        } else if (endMin < startMin) {
+          if (hk.totalMinutes >= startMin || hk.totalMinutes < endMin) {
+            isOpenNow = true;
+            break;
+          }
+        }
+      }
+
+      if (!foundAnyRange) {
+        return { status: 'unknown', label: '⚪ 自訂時段' };
+      }
+
+      return isOpenNow
+        ? { status: 'open', label: '🟢 營業中' }
+        : { status: 'closed', label: '🔴 已收舖 / 落場' };
+    }
+
+    function setHoursPreset(inputId, val) {
+      const el = document.getElementById(inputId);
+      if (el) el.value = val;
+    }
+
+    // ==================== 功能 1：轉盤雙模式切換（轉菜式 vs 轉餐廳） ====================
+    function setWheelMode(mode) {
+      wheelMode = mode;
+      tempExcludedIds.clear();
+      const btnDish = document.getElementById('wheel-mode-dish');
+      const btnRest = document.getElementById('wheel-mode-restaurant');
+      const dishFilters = document.getElementById('dish-only-filters');
+      const priceLabel = document.getElementById('filter-price-label');
+      const drawerTitle = document.getElementById('candidate-drawer-title');
+
+      if (mode === 'dish') {
+        btnDish.style.backgroundColor = '#f97316';
+        btnDish.style.color = '#ffffff';
+        btnRest.style.backgroundColor = 'transparent';
+        btnRest.style.color = '#64748b';
+        dishFilters.classList.remove('hidden');
+        priceLabel.textContent = '價錢上限';
+        drawerTitle.textContent = '🎯 今餐候選菜式（臨時自選 / PK模式）';
+      } else {
+        btnRest.style.backgroundColor = '#0f172a';
+        btnRest.style.color = '#ffffff';
+        btnDish.style.backgroundColor = 'transparent';
+        btnDish.style.color = '#64748b';
+        dishFilters.classList.add('hidden');
+        priceLabel.textContent = '人均預算上限';
+        drawerTitle.textContent = '🏪 今餐候選餐廳（臨時自選 / PK模式）';
+      }
+      renderWheel();
+    }
+
+    // ==================== 新增頁面：只入餐廳 vs 新增菜式 & 智能貼上解析 ====================
+    function setAddEntryType(type) {
+      addEntryType = type;
+      const btnRestOnly = document.getElementById('add-type-rest-only');
+      const btnWithDish = document.getElementById('add-type-with-dish');
+      const step1Title = document.getElementById('step1-title');
+      const restSourceSwitch = document.getElementById('rest-source-switch');
+      const restOnlyExtra = document.getElementById('rest-only-extra-fields');
+      const restOnlyBtns = document.getElementById('rest-only-save-btns');
+      const dishStep2 = document.getElementById('dish-step2-section');
+
+      if (type === 'restaurant_only') {
+        btnRestOnly.style.backgroundColor = '#0f172a';
+        btnRestOnly.style.color = '#ffffff';
+        btnWithDish.style.backgroundColor = 'transparent';
+        btnWithDish.style.color = '#64748b';
+        step1Title.textContent = '🏪 填寫餐廳資料（免加菜式）';
+        restSourceSwitch.classList.add('hidden');
+        setRestaurantInputMode('new');
+        restOnlyExtra.classList.remove('hidden');
+        restOnlyBtns.classList.remove('hidden');
+        dishStep2.classList.add('hidden');
+      } else {
+        btnWithDish.style.backgroundColor = '#f97316';
+        btnWithDish.style.color = '#ffffff';
+        btnRestOnly.style.backgroundColor = 'transparent';
+        btnRestOnly.style.color = '#64748b';
+        step1Title.textContent = '🏪 第一步：揀選或建立餐廳';
+        restSourceSwitch.classList.remove('hidden');
+        restOnlyExtra.classList.add('hidden');
+        restOnlyBtns.classList.add('hidden');
+        dishStep2.classList.remove('hidden');
+        if (restaurants.length > 0) {
+          setRestaurantInputMode('existing');
+        }
+      }
+    }
+
+    function toggleSmartPasteDrawer() {
+      smartPasteOpen = !smartPasteOpen;
+      const body = document.getElementById('smart-paste-body');
+      const arrow = document.getElementById('smart-paste-arrow');
+      if (smartPasteOpen) {
+        body.classList.remove('hidden');
+        arrow.textContent = '▲ 收起';
+      } else {
+        body.classList.add('hidden');
+        arrow.textContent = '▼ 展開';
+      }
+    }
+
+    function parseSmartPasteText() {
+      const raw = (document.getElementById('smart-paste-input').value || '').trim();
+      if (!raw) {
+        showToast('請先貼上餐廳或菜式文字！');
+        return;
+      }
+
+      let remaining = raw.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+      // 1. 擷取網址
+      const urlMatch = remaining.match(/https?:\/\/[^\s]+/i);
+      if (urlMatch) {
+        document.getElementById('manual-order-url').value = urlMatch[0];
+        remaining = remaining.replace(urlMatch[0], ' ');
+      }
+
+      // 2. 擷取營業時間 (例如 07:00-22:00 或 11:30 - 15:00, 18:00 - 22:30 或 24小時)
+      const hoursMatches = remaining.match(/(?:24\s*小時|24H|\d{1,2}[:：]\d{2}\s*[-–—~～至到]\s*\d{1,2}[:：]\d{2}(?:\s*[,，;/]\s*\d{1,2}[:：]\d{2}\s*[-–—~～至到]\s*\d{1,2}[:：]\d{2})*)/i);
+      if (hoursMatches) {
+        const cleanHours = hoursMatches[0].replace(/：/g, ':').replace(/[–—~～至到]/g, ' - ');
+        document.getElementById('manual-open-hours').value = cleanHours;
+        remaining = remaining.replace(hoursMatches[0], ' ');
+      }
+
+      // 3. 擷取價錢 (例如 $52 或 52元 或 52蚊)
+      let parsedPrice = null;
+      const priceMatch = remaining.match(/(?:\$|HK\$|＄)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:元|蚊)/i);
+      if (priceMatch) {
+        parsedPrice = Math.round(Number(priceMatch[1] || priceMatch[2]));
+        remaining = remaining.replace(priceMatch[0], ' ');
+      }
+
+      // 4. 識別已知地區
+      const matchedDistricts = districts.filter(d => remaining.includes(d));
+      if (matchedDistricts.length > 0) {
+        selectedAddDistricts = [...new Set([...selectedAddDistricts, ...matchedDistricts])];
+        renderDistrictPills();
+        matchedDistricts.forEach(d => {
+          remaining = remaining.split(d).join(' ');
+        });
+      }
+
+      // 5. 清理多餘符號，拆出餐廳名與菜式名
+      const tokens = remaining.replace(/[()（）【】\[\]|｜/\\,，。、:：]/g, ' ').trim().split(/\s+/).filter(Boolean);
+
+      if (tokens.length >= 1) {
+        setRestaurantInputMode('new');
+        document.getElementById('manual-restaurant').value = tokens[0];
+      }
+
+      if (tokens.length >= 2) {
+        setAddEntryType('with_dish');
+        document.getElementById('manual-name').value = tokens.slice(1).join(' ');
+        if (parsedPrice) document.getElementById('manual-price').value = parsedPrice;
+      } else if (parsedPrice) {
+        document.getElementById('rest-avg-price').value = parsedPrice;
+        document.getElementById('manual-price').value = parsedPrice;
+      }
+
+      showToast('✨ 已自動解析並填入資料，請核對後儲存！');
+    }
+
+    // ==================== 自訂地區與食物類型排序 ====================
+    function toggleSortDrawer() {
+      sortDrawerOpen = !sortDrawerOpen;
+      const body = document.getElementById('sort-drawer-body');
+      const arrow = document.getElementById('sort-drawer-arrow');
+      if (sortDrawerOpen) {
+        body.classList.remove('hidden');
+        arrow.textContent = '▲ 收起';
+        renderSortLists();
+      } else {
+        body.classList.add('hidden');
+        arrow.textContent = '▼ 展開';
+      }
+    }
+
+    function moveDistrictOrder(index, delta) {
+      const targetIdx = index + delta;
+      if (targetIdx < 0 || targetIdx >= districts.length) return;
+      const temp = districts[index];
+      districts[index] = districts[targetIdx];
+      districts[targetIdx] = temp;
+      saveAllData();
+      renderSortLists();
+      renderDistrictPills();
+      refreshDistrictDropdown();
+      showToast('已更新地區顯示順序');
+    }
+
+    function moveCategoryOrder(index, delta) {
+      const targetIdx = index + delta;
+      if (targetIdx < 0 || targetIdx >= categories.length) return;
+      const temp = categories[index];
+      categories[index] = categories[targetIdx];
+      categories[targetIdx] = temp;
+      saveAllData();
+      renderSortLists();
+      renderCategoryUI();
+      showToast('已更新食物類型顯示順序');
+    }
+
+    function renderSortLists() {
+      const distContainer = document.getElementById('district-sort-list');
+      const catContainer = document.getElementById('category-sort-list');
+      if (!distContainer || !catContainer) return;
+
+      distContainer.innerHTML = districts.map((d, idx) => `
+        <div class="flex items-center justify-between bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-100 text-xs">
+          <span class="font-medium text-slate-700 truncate">${escapeHtml(d)}</span>
+          <div class="flex items-center gap-0.5 shrink-0">
+            <button type="button" onclick="moveDistrictOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] ${idx === 0 ? 'opacity-30' : 'text-slate-600'}">▲</button>
+            <button type="button" onclick="moveDistrictOrder(${idx}, 1)" ${idx === districts.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] ${idx === districts.length - 1 ? 'opacity-30' : 'text-slate-600'}">▼</button>
+          </div>
+        </div>
+      `).join('');
+
+      catContainer.innerHTML = categories.map((cat, idx) => {
+        const icon = categoryIcons[cat] || '🍴';
+        return `
+          <div class="flex items-center justify-between bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-100 text-xs">
+            <span class="font-medium text-slate-700 truncate">${icon} ${escapeHtml(cat)}</span>
+            <div class="flex items-center gap-0.5 shrink-0">
+              <button type="button" onclick="moveCategoryOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] ${idx === 0 ? 'opacity-30' : 'text-slate-600'}">▲</button>
+              <button type="button" onclick="moveCategoryOrder(${idx}, 1)" ${idx === categories.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[10px] ${idx === categories.length - 1 ? 'opacity-30' : 'text-slate-600'}">▼</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 常用地區渲染與互動 ====================
+    function renderDistrictPills() {
+      const group = document.getElementById('district-pills-group');
+      group.innerHTML = districts.map(d => {
+        const isSelected = selectedAddDistricts.includes(d);
+        const bg = isSelected ? '#ea580c' : '#f1f5f9';
+        const color = isSelected ? '#ffffff' : '#475569';
+        return `<button type="button" data-dist="${escapeHtml(d)}" onclick="toggleAddDistrict(this.dataset.dist)" style="background-color:${bg};color:${color};" class="px-3 py-1.5 rounded-full text-xs font-semibold transition">${isSelected ? '✓ ' : ''}${escapeHtml(d)}</button>`;
+      }).join('');
+    }
+
+    function toggleAddDistrict(dist) {
+      if (selectedAddDistricts.includes(dist)) {
+        selectedAddDistricts = selectedAddDistricts.filter(d => d !== dist);
+      } else {
+        selectedAddDistricts.push(dist);
+      }
+      renderDistrictPills();
+    }
+
+    function openAddDistrictModal() {
+      document.getElementById('new-district-name').value = '';
+      document.getElementById('district-modal').classList.remove('hidden');
+    }
+
+    function closeAddDistrictModal() {
+      document.getElementById('district-modal').classList.add('hidden');
+    }
+
+    function confirmAddDistrict() {
+      const raw = document.getElementById('new-district-name').value.trim();
+      if (!raw) { showToast('請輸入地區名稱！'); return; }
+      if (!districts.includes(raw)) districts.push(raw);
+      if (!selectedAddDistricts.includes(raw)) selectedAddDistricts.push(raw);
+      saveAllData();
+      renderDistrictPills();
+      refreshDistrictDropdown();
+      renderSortLists();
+      closeAddDistrictModal();
+      showToast(`已新增並選取「${raw}」`);
+    }
+
+    // ==================== 食物類型渲染與互動 ====================
+    function renderCategoryUI() {
+      const groupEl = document.getElementById('filter-category-group');
+      const allCats = ['ALL', ...categories];
+      groupEl.innerHTML = allCats.map(cat => {
+        const isActive = filterState.category === cat;
+        const bg = isActive ? '#f97316' : '#f1f5f9';
+        const color = isActive ? '#ffffff' : '#475569';
+        const icon = categoryIcons[cat] || '🍴';
+        const label = cat === 'ALL' ? '全部' : `${icon} ${escapeHtml(cat)}`;
+        return `<button type="button" data-val="${escapeHtml(cat)}" onclick="selectCategoryPill(this.dataset.val)" style="background-color:${bg};color:${color};" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold">${label}</button>`;
+      }).join('') + `<button type="button" onclick="openAddCategoryModal()" style="background-color:#fff7ed;color:#ea580c;border:1px dashed #fdba74;" class="shrink-0 px-2.5 py-1.5 rounded-full text-xs font-bold">＋ 新增</button>`;
+
+      const manualSelect = document.getElementById('manual-category');
+      if (manualSelect) {
+        const prevVal = manualSelect.value;
+        manualSelect.innerHTML = categories.map(cat => {
+          const icon = categoryIcons[cat] || '🍴';
+          return `<option value="${escapeHtml(cat)}">${icon} ${escapeHtml(cat)}</option>`;
+        }).join('');
+        if (categories.includes(prevVal)) manualSelect.value = prevVal;
+      }
+    }
+
+    function openAddCategoryModal() {
+      document.getElementById('new-category-name').value = '';
+      selectEmoji('🍴');
+      document.getElementById('category-modal').classList.remove('hidden');
+    }
+
+    function closeAddCategoryModal() {
+      document.getElementById('category-modal').classList.add('hidden');
+    }
+
+    function selectEmoji(emoji) {
+      chosenEmoji = emoji;
+      document.querySelectorAll('.emoji-btn').forEach(btn => {
+        btn.style.backgroundColor = btn.textContent.trim() === emoji ? '#ffedd5' : '#f1f5f9';
+      });
+    }
+
+    function confirmAddCategory() {
+      const raw = document.getElementById('new-category-name').value.trim();
+      if (!raw) { showToast('請輸入食物類型名稱！'); return; }
+      if (!categories.includes(raw)) {
+        categories.push(raw);
+        categoryIcons[raw] = chosenEmoji;
+        saveAllData();
+      }
+      renderCategoryUI();
+      renderSortLists();
+      const manualSelect = document.getElementById('manual-category');
+      if (manualSelect) manualSelect.value = raw;
+      closeAddCategoryModal();
+      showToast(`已新增食物類型「${chosenEmoji} ${raw}」！`);
+    }
+
+    // ==================== 現有餐廳快速帶入 ====================
+    function setRestaurantInputMode(mode) {
+      restaurantInputMode = mode;
+      const btnNew = document.getElementById('mode-new-rest');
+      const btnEx = document.getElementById('mode-existing-rest');
+      const boxNew = document.getElementById('new-rest-box');
+      const boxEx = document.getElementById('existing-rest-box');
+
+      if (mode === 'new') {
+        btnNew.style.backgroundColor = '#ffffff';
+        btnNew.style.color = '#ea580c';
+        btnEx.style.backgroundColor = 'transparent';
+        btnEx.style.color = '#64748b';
+        boxNew.classList.remove('hidden');
+        boxEx.classList.add('hidden');
+      } else {
+        refreshExistingRestaurantSelect();
+        btnEx.style.backgroundColor = '#ffffff';
+        btnEx.style.color = '#ea580c';
+        btnNew.style.backgroundColor = 'transparent';
+        btnNew.style.color = '#64748b';
+        boxEx.classList.remove('hidden');
+        boxNew.classList.add('hidden');
+        onSelectExistingRestaurant();
+      }
+    }
+
+    function refreshExistingRestaurantSelect() {
+      const select = document.getElementById('existing-restaurant-select');
+      const restNames = [...new Set([
+        ...restaurants.map(r => r.name),
+        ...foods.map(f => f.restaurant)
+      ].filter(Boolean))];
+
+      if (restNames.length === 0) {
+        select.innerHTML = '<option value="">-- 暫無現有餐廳，請先用「＋ 新餐廳」 --</option>';
+        return;
+      }
+      select.innerHTML = restNames.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+    }
+
+    function onSelectExistingRestaurant() {
+      const restName = document.getElementById('existing-restaurant-select').value;
+      if (!restName) return;
+      const restObj = restaurants.find(r => r.name === restName);
+      const matchedFoods = foods.filter(f => f.restaurant === restName);
+
+      const mergedDistricts = restObj
+        ? [...restObj.districts]
+        : [...new Set(matchedFoods.flatMap(f => f.districts || []))];
+      selectedAddDistricts = mergedDistricts;
+      renderDistrictPills();
+
+      const existingHours = restObj?.openHours || matchedFoods.find(f => f.openHours)?.openHours || '';
+      const existingUrl = restObj?.orderUrl || matchedFoods.find(f => f.orderUrl)?.orderUrl || '';
+      const existingMenu = restObj?.menuText || matchedFoods.find(f => f.menuText)?.menuText || '';
+      document.getElementById('manual-open-hours').value = existingHours;
+      document.getElementById('manual-order-url').value = existingUrl;
+      document.getElementById('manual-menu-text').value = existingMenu;
+    }
+
+    // ==================== 初始化與分頁切換 ====================
+    function initApp() {
+      updateHongKongClockUI();
+      setInterval(updateHongKongClockUI, 30000);
+      renderCategoryUI();
+      renderDistrictPills();
+      refreshDistrictDropdown(true);
+      setAddEntryType('restaurant_only');
+      renderWheel();
+      renderMenuTab();
+      renderLibrary();
+      renderSortLists();
+    }
+
+    function refreshDistrictDropdown(useDefaultPref = false) {
+      const usedDistricts = [
+        ...restaurants.filter(r => !r.hidden).flatMap(r => r.districts || []),
+        ...foods.filter(f => !f.hidden).flatMap(f => f.districts || [])
+      ].filter(Boolean);
+      const mergedList = [...new Set([...districts, ...usedDistricts])];
+
+      ['filter-district', 'menu-district-filter'].forEach(selectId => {
+        const select = document.getElementById(selectId);
+        if (!select) return;
+        const currentVal = select.value;
+        select.innerHTML = '<option value="ALL">全部地區</option>' +
+          mergedList.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+
+        if (useDefaultPref && mergedList.includes(DEFAULT_DISTRICT_PREF)) {
+          select.value = DEFAULT_DISTRICT_PREF;
+        } else if (mergedList.includes(currentVal)) {
+          select.value = currentVal;
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      updateHongKongClockUI();
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.style.color = '#94a3b8';
+        btn.querySelector('span:last-child').classList.remove('font-bold');
+        btn.querySelector('span:last-child').classList.add('font-medium');
+      });
+      const activeNav = document.getElementById('nav-' + tabName);
+      activeNav.style.color = '#ea580c';
+      activeNav.querySelector('span:last-child').classList.remove('font-medium');
+      activeNav.querySelector('span:last-child').classList.add('font-bold');
+
+      if (tabName === 'wheel') {
+        renderCategoryUI();
+        refreshDistrictDropdown(false);
+        renderWheel();
+      } else if (tabName === 'menu') {
+        refreshDistrictDropdown(false);
+        renderMenuTab();
+      } else if (tabName === 'add') {
+        renderCategoryUI();
+        renderDistrictPills();
+        if (restaurantInputMode === 'existing') refreshExistingRestaurantSelect();
+      } else if (tabName === 'library') {
+        renderLibrary();
+        renderSortLists();
+      }
+    }
+
+    function selectCategoryPill(val) {
+      filterState.category = val;
+      renderCategoryUI();
+      renderWheel();
+    }
+
+    function selectMoodPill(val) {
+      filterState.mood = val;
+      document.querySelectorAll('.mood-pill').forEach(btn => {
+        if (btn.dataset.val === val) {
+          btn.style.backgroundColor = '#1e293b';
+          btn.style.color = '#ffffff';
+        } else {
+          btn.style.backgroundColor = '#f1f5f9';
+          btn.style.color = '#475569';
+        }
+      });
+      renderWheel();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-district').value = districts.includes(DEFAULT_DISTRICT_PREF) ? DEFAULT_DISTRICT_PREF : 'ALL';
+      document.getElementById('filter-auto-period').checked = true;
+      applyAutoPeriodSelection();
+      document.getElementById('filter-price').value = '9999';
+      document.getElementById('filter-rating').value = '1';
+      document.getElementById('filter-open-now').checked = false;
+      document.getElementById('filter-exclude-recent').checked = false;
+      filterState.category = 'ALL';
+      filterState.mood = 'ALL';
+      tempExcludedIds.clear();
+      renderCategoryUI();
+      selectMoodPill('ALL');
+      showToast('已重設篩選條件（預設地區：將軍澳）');
+    }
+
+    // ==================== 臨時候選名單 / PK 模式 ====================
+    function toggleCandidateDrawer() {
+      candidateDrawerOpen = !candidateDrawerOpen;
+      const body = document.getElementById('candidate-drawer-body');
+      const arrow = document.getElementById('candidate-drawer-arrow');
+      if (candidateDrawerOpen) {
+        body.classList.remove('hidden');
+        arrow.textContent = '▲ 收起';
+      } else {
+        body.classList.add('hidden');
+        arrow.textContent = '▼ 展開';
+      }
+    }
+
+    function toggleTempCandidate(id) {
+      if (tempExcludedIds.has(id)) {
+        tempExcludedIds.delete(id);
+      } else {
+        tempExcludedIds.add(id);
+      }
+      renderWheel();
+    }
+
+    function selectAllCandidates() {
+      tempExcludedIds.clear();
+      renderWheel();
+      showToast('已全選所有符合條件嘅候選項目');
+    }
+
+    function clearAllCandidatesForPK() {
+      const baseList = getBaseFilteredCandidates();
+      baseList.forEach(item => tempExcludedIds.add(item.id));
+      if (!candidateDrawerOpen) toggleCandidateDrawer();
+      renderWheel();
+      showToast('已清空全選！請剔選你想 PK 嘅 2-3 個項目');
+    }
+
+    function renderCandidateChecklist(baseCandidates) {
+      const container = document.getElementById('candidate-checklist');
+      const activeCount = baseCandidates.filter(item => !tempExcludedIds.has(item.id)).length;
+      document.getElementById('candidate-ratio-badge').textContent = `${activeCount} / ${baseCandidates.length}`;
+
+      if (baseCandidates.length === 0) {
+        container.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">目前篩選條件下未有項目</div>';
+        return;
+      }
+
+      container.innerHTML = baseCandidates.map(item => {
+        const checked = !tempExcludedIds.has(item.id);
+        const subText = item.isRestaurantItem
+          ? `📍 ${(item.districts || []).join('/')}`
+          : `(${escapeHtml(item.restaurant)})`;
+        const priceDisplay = item.isRestaurantItem ? `人均 $${item.avgPrice}` : `$${item.price}`;
+
+        return `
+          <label class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border ${checked ? 'bg-orange-50/50 border-orange-200' : 'bg-slate-50 border-slate-100 opacity-60'} cursor-pointer">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTempCandidate('${item.id}')" class="w-4 h-4 accent-orange-500 rounded shrink-0" />
+              <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(item.name)}</span>
+              <span class="text-[10px] text-slate-400 truncate">${subText}</span>
+            </div>
+            <span class="text-[11px] font-bold text-amber-600 shrink-0 ml-2">${priceDisplay} · ${item.rating}★</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ==================== 轉盤篩選與繪製（支援轉菜式 & 轉餐廳） ====================
+    function getBaseFilteredCandidates() {
+      const district = document.getElementById('filter-district').value;
+      const period = document.getElementById('filter-period').value;
+      const maxPrice = Number(document.getElementById('filter-price').value);
+      const minRating = Number(document.getElementById('filter-rating').value);
+      const openNowOnly = document.getElementById('filter-open-now').checked;
+      const excludeRecent = document.getElementById('filter-exclude-recent').checked;
+      const threeDaysAgo = Date.now() - 3 * 24 * 60 * 60 * 1000;
+
+      const restHoursMap = {};
+      restaurants.forEach(r => { if (r.openHours) restHoursMap[r.name] = r.openHours; });
+      foods.forEach(f => { if (f.openHours && !restHoursMap[f.restaurant]) restHoursMap[f.restaurant] = f.openHours; });
+
+      if (wheelMode === 'restaurant') {
+        return restaurants.filter(r => {
+          if (r.hidden) return false;
+          if (district !== 'ALL' && !(r.districts || []).includes(district)) return false;
+          if ((r.avgPrice || 50) > maxPrice) return false;
+          if ((r.rating || 4) < minRating) return false;
+          if (openNowOnly) {
+            const openInfo = evaluateRestaurantOpenStatus(r.openHours || '');
+            if (openInfo.status === 'closed') return false;
+          }
+          if (excludeRecent && r.lastVisited && r.lastVisited > threeDaysAgo) return false;
+          if (period !== 'ALL') {
+            const restFoods = foods.filter(f => f.restaurant === r.name && !f.hidden);
+            if (restFoods.length > 0 && !restFoods.some(f => (f.periods || []).includes(period))) {
+              return false;
+            }
+          }
+          return true;
+        }).map(r => ({
+          ...r,
+          isRestaurantItem: true,
+          price: r.avgPrice || 50
+        }));
+      }
+
+      return foods.filter(item => {
+        if (item.hidden) return false;
+        const parentRest = restaurants.find(r => r.name === item.restaurant);
+        if (parentRest && parentRest.hidden) return false;
+
+        if (district !== 'ALL' && !(item.districts || []).includes(district)) return false;
+        if (period !== 'ALL' && !(item.periods || []).includes(period)) return false;
+        if (filterState.category !== 'ALL' && item.category !== filterState.category) return false;
+        if (filterState.mood !== 'ALL' && item.mood !== filterState.mood) return false;
+        if (item.price > maxPrice) return false;
+        if (item.rating < minRating) return false;
+        if (openNowOnly) {
+          const hoursStr = item.openHours || restHoursMap[item.restaurant] || '';
+          const openInfo = evaluateRestaurantOpenStatus(hoursStr);
+          if (openInfo.status === 'closed') return false;
+        }
+        if (excludeRecent && item.lastEaten && item.lastEaten > threeDaysAgo) return false;
+        return true;
+      });
+    }
+
+    function getActiveWheelCandidates() {
+      return getBaseFilteredCandidates().filter(item => !tempExcludedIds.has(item.id));
+    }
+
+    function renderWheel() {
+      const baseCandidates = getBaseFilteredCandidates();
+      renderCandidateChecklist(baseCandidates);
+
+      const candidates = baseCandidates.filter(item => !tempExcludedIds.has(item.id));
+      const modeUnit = wheelMode === 'restaurant' ? '間餐廳' : '項菜式';
+      document.getElementById('wheel-count-label').textContent = `轉盤項目：${candidates.length} ${modeUnit}`;
+      const emptyHint = document.getElementById('empty-wheel-hint');
+      const canvas = document.getElementById('wheel-canvas');
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 12;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (candidates.length === 0) {
+        emptyHint.classList.remove('hidden');
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.fill();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('暫無可抽選項', cx, cy - 10);
+        ctx.font = '20px sans-serif';
+        ctx.fillText('請剔選候選項目或放寬篩選', cx, cy + 28);
+        return;
+      }
+
+      emptyHint.classList.add('hidden');
+      const totalWeight = candidates.reduce((sum, item) => sum + (item.rating || 3), 0);
+      let startAngle = currentRotation;
+
+      candidates.forEach((item, idx) => {
+        const weight = item.rating || 3;
+        const sliceAngle = (weight / totalWeight) * Math.PI * 2;
+        const endAngle = startAngle + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_COLORS[idx % WHEEL_COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px sans-serif';
+        const label = item.name.length > 7 ? item.name.slice(0, 7) + '…' : item.name;
+        ctx.fillText(label, radius - 26, 6);
+        ctx.font = '18px sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        const subLine = item.isRestaurantItem
+          ? `${(item.districts || [])[0] || ''} · 人均$${item.avgPrice}`
+          : `${item.restaurant} · $${item.price}`;
+        ctx.fillText(subLine, radius - 26, 28);
+        ctx.restore();
+
+        startAngle = endAngle;
+      });
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      const candidates = getActiveWheelCandidates();
+      if (candidates.length === 0) {
+        showToast('目前冇可抽項目，請檢查候選名單或篩選條件！');
+        return;
+      }
+
+      isSpinning = true;
+      const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+      const targetRotation = currentRotation + extraSpins;
+      const duration = 3400;
+      const startTime = performance.now();
+      const initialRotation = currentRotation;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        currentRotation = initialRotation + (targetRotation - initialRotation) * easeOut;
+        renderWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          determineWinner(candidates);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function determineWinner(candidates) {
+      const pointerAngle = (Math.PI * 1.5 - (currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const totalWeight = candidates.reduce((sum, item) => sum + (item.rating || 3), 0);
+      let accAngle = 0;
+      selectedWinner = null;
+
+      for (const item of candidates) {
+        const sliceAngle = ((item.rating || 3) / totalWeight) * Math.PI * 2;
+        if (pointerAngle >= accAngle && pointerAngle < accAngle + sliceAngle) {
+          selectedWinner = item;
+          break;
+        }
+        accAngle += sliceAngle;
+      }
+      if (!selectedWinner) selectedWinner = candidates[0];
+      showResultModal(selectedWinner);
+    }
+
+    function showResultModal(item) {
+      const restActionsBox = document.getElementById('modal-restaurant-actions');
+      const kickerEl = document.getElementById('modal-kicker');
+      const moodBadge = document.getElementById('modal-mood');
+
+      if (item.isRestaurantItem) {
+        kickerEl.textContent = '🏪 今日就決定去呢間餐廳！';
+        document.getElementById('modal-food-name').textContent = item.name;
+        document.getElementById('modal-restaurant').textContent = `📍 ${(item.districts || []).join(' / ')}`;
+        document.getElementById('modal-price').textContent = `人均 $${item.avgPrice || 50}`;
+        moodBadge.classList.add('hidden');
+
+        restActionsBox.classList.remove('hidden');
+        document.getElementById('modal-btn-view-menu').onclick = () => {
+          closeResultModal(false);
+          openViewMenuModal(item.name);
+        };
+        document.getElementById('modal-btn-order').onclick = () => {
+          launchOrderUrl(item.orderUrl, item.name);
+        };
+
+        const restDishes = foods.filter(f => f.restaurant === item.name && !f.hidden);
+        const spinInsideBtn = document.getElementById('modal-btn-spin-inside-rest');
+        if (restDishes.length > 0) {
+          spinInsideBtn.classList.remove('hidden');
+          spinInsideBtn.textContent = `🎲 喺「${item.name}」入面再轉一道菜 (${restDishes.length}款)`;
+          spinInsideBtn.onclick = () => spinDishInsideRestaurant(item.name);
+        } else {
+          spinInsideBtn.classList.add('hidden');
+        }
+      } else {
+        kickerEl.textContent = '🎉 今日就決定食佢！';
+        document.getElementById('modal-food-name').textContent = item.name;
+        document.getElementById('modal-restaurant').textContent = `${item.restaurant} · ${(item.districts || []).join('/')}`;
+        document.getElementById('modal-price').textContent = `$${item.price}`;
+        moodBadge.textContent = item.mood;
+        moodBadge.classList.remove('hidden');
+        restActionsBox.classList.add('hidden');
+      }
+
+      const hoursEl = document.getElementById('modal-open-hours');
+      if (item.openHours) {
+        const openStatus = evaluateRestaurantOpenStatus(item.openHours);
+        hoursEl.textContent = `⏰ ${item.openHours}（${openStatus.label.replace(/^[^\s]+\s/, '')}）`;
+        hoursEl.classList.remove('hidden');
+      } else {
+        hoursEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-rating').textContent = '★'.repeat(item.rating || 4) + '☆'.repeat(5 - (item.rating || 4));
+      document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    function spinDishInsideRestaurant(restName) {
+      closeResultModal(false);
+      setWheelMode('dish');
+      document.getElementById('filter-district').value = 'ALL';
+      document.getElementById('filter-auto-period').checked = false;
+      document.getElementById('filter-period').value = 'ALL';
+      filterState.category = 'ALL';
+      filterState.mood = 'ALL';
+      renderCategoryUI();
+      selectMoodPill('ALL');
+
+      tempExcludedIds.clear();
+      foods.forEach(f => {
+        if (f.restaurant !== restName) tempExcludedIds.add(f.id);
+      });
+      renderWheel();
+      showToast(`已鎖定「${restName}」菜式，即刻幫你抽食邊款！`);
+      setTimeout(spinWheel, 250);
+    }
+
+    function closeResultModal(respin = false) {
+      document.getElementById('result-modal').classList.add('hidden');
+      if (respin) setTimeout(spinWheel, 150);
+    }
+
+    function excludeWinnerAndRespin() {
+      if (!selectedWinner) return;
+      tempExcludedIds.add(selectedWinner.id);
+      const excludedName = selectedWinner.name;
+      document.getElementById('result-modal').classList.add('hidden');
+      renderWheel();
+      const remaining = getActiveWheelCandidates();
+      if (remaining.length > 0) {
+        showToast(`已臨時剔走「${excludedName}」，即刻再轉！`);
+        setTimeout(spinWheel, 200);
+      } else {
+        showToast(`已剔走「${excludedName}」，今餐候選名單已全部抽完！`);
+      }
+    }
+
+    function confirmEatSelected() {
+      if (!selectedWinner) return;
+      if (selectedWinner.isRestaurantItem) {
+        const targetRest = restaurants.find(r => r.id === selectedWinner.id);
+        if (targetRest) targetRest.lastVisited = Date.now();
+      } else {
+        const targetFood = foods.find(f => f.id === selectedWinner.id);
+        if (targetFood) {
+          targetFood.lastEaten = Date.now();
+          const parentRest = restaurants.find(r => r.name === targetFood.restaurant);
+          if (parentRest) parentRest.lastVisited = Date.now();
+        }
+      }
+      saveAllData();
+      closeResultModal(false);
+      renderWheel();
+      showToast(`已標記「${selectedWinner.name}」為今日已去食！`);
+    }
+
+    // ==================== 專屬「餐牌與點餐」分頁（同時顯示純餐廳與有菜式餐廳） ====================
+    function renderMenuTab() {
+      const container = document.getElementById('menu-restaurant-list');
+      const distFilter = document.getElementById('menu-district-filter').value;
+      const kw = (document.getElementById('menu-search').value || '').trim().toLowerCase();
+      const openNowOnly = document.getElementById('menu-open-now-only').checked;
+
+      const entries = restaurants.filter(r => {
+        if (distFilter !== 'ALL' && !(r.districts || []).includes(distFilter)) return false;
+        if (openNowOnly) {
+          const openInfo = evaluateRestaurantOpenStatus(r.openHours || '');
+          if (openInfo.status === 'closed') return false;
+        }
+        if (!kw) return true;
+        const restFoods = foods.filter(f => f.restaurant === r.name);
+        return r.name.toLowerCase().includes(kw) ||
+          (r.districts || []).some(d => d.toLowerCase().includes(kw)) ||
+          restFoods.some(i => i.name.toLowerCase().includes(kw));
+      });
+
+      document.getElementById('menu-rest-count').textContent = `共 ${entries.length} 間餐廳`;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 space-y-2">
+            <div class="text-3xl">📖</div>
+            <div class="text-xs font-bold text-slate-600">暫無符合條件嘅餐廳</div>
+            <div class="text-[11px] text-slate-400">可放寬地區或關閉「只顯示營業中」篩選！</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(restObj => {
+        const restName = restObj.name;
+        const items = foods.filter(f => f.restaurant === restName);
+        const restDistricts = (restObj.districts || []).join(' / ');
+        const openHours = restObj.openHours || '';
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
+        const statusBadgeStyle = openInfo.status === 'open'
+          ? 'background-color:#ecfdf5;color:#047857;'
+          : openInfo.status === 'closed'
+            ? 'background-color:#fff1f2;color:#be123c;'
+            : 'background-color:#f1f5f9;color:#64748b;';
+
+        const orderUrl = restObj.orderUrl || '';
+        const menuText = restObj.menuText || '';
+        const escapedRest = escapeHtml(restName);
+        const previewDishNames = items.length > 0
+          ? items.slice(0, 3).map(i => `${i.name} ($${i.price})`).join(' · ')
+          : `暫未收錄個別菜式（人均約 $${restObj.avgPrice || 50}）`;
+
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3 ${openInfo.status === 'closed' ? 'opacity-75' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h3 class="text-sm font-black text-slate-900">${escapedRest}</h3>
+                  <span style="${statusBadgeStyle}" class="px-1.5 py-0.5 rounded text-[10px] font-bold">${openInfo.label}</span>
+                  ${orderUrl ? '<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-bold">📱 支援手機點餐</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">📍 ${escapeHtml(restDistricts)} · 收錄 ${items.length} 款菜式</p>
+                ${openHours ? `<p class="text-[11px] font-semibold text-blue-600 mt-0.5">⏰ ${escapeHtml(openHours)}</p>` : ''}
+              </div>
+              <button type="button" data-rest="${escapedRest}" onclick="openEditRestModal(this.dataset.rest)" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-semibold shrink-0">
+                ✏️ 編輯
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-2 truncate">
+              ${escapeHtml(previewDishNames)}${items.length > 3 ? ' ...' : ''}
+            </div>
+
+            ${menuText ? `<div class="text-[11px] text-amber-800 bg-amber-50/70 rounded-xl px-3 py-1.5 line-clamp-2">📝 ${escapeHtml(menuText)}</div>` : ''}
+
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
+              <button type="button" data-rest="${escapedRest}" onclick="openViewMenuModal(this.dataset.rest)" style="background-color:#fff7ed;color:#ea580c;border:1px solid #fdba74;" class="py-2.5 rounded-xl text-xs font-bold active:scale-95 transition">
+                📖 睇餐牌
+              </button>
+              <button type="button" data-url="${escapeHtml(orderUrl)}" data-rest="${escapedRest}" onclick="launchOrderUrl(this.dataset.url, this.dataset.rest)" style="background-color:${orderUrl ? '#0f172a' : '#e2e8f0'};color:${orderUrl ? '#ffffff' : '#64748b'};" class="py-2.5 rounded-xl text-xs font-bold active:scale-95 transition">
+                🚀 開始點餐
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openViewMenuModal(restName) {
+      const restObj = restaurants.find(r => r.name === restName);
+      const items = foods.filter(f => f.restaurant === restName);
+      if (!restObj && items.length === 0) return;
+
+      const restDistricts = restObj
+        ? (restObj.districts || []).join(' / ')
+        : [...new Set(items.flatMap(i => i.districts || []))].join(' / ');
+      const openHours = restObj?.openHours || items.find(i => i.openHours)?.openHours || '';
+      const orderUrl = restObj?.orderUrl || items.find(i => i.orderUrl)?.orderUrl || '';
+      const menuText = restObj?.menuText || items.find(i => i.menuText)?.menuText || '';
+
+      document.getElementById('view-menu-title').textContent = restName;
+      document.getElementById('view-menu-districts').textContent = `📍 ${restDistricts}`;
+
+      const hoursEl = document.getElementById('view-menu-hours');
+      if (openHours) {
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
+        hoursEl.textContent = `⏰ ${openHours}（${openInfo.label}）`;
+        hoursEl.classList.remove('hidden');
+      } else {
+        hoursEl.classList.add('hidden');
+      }
+
+      const noteBox = document.getElementById('view-menu-note-box');
+      if (menuText) {
+        noteBox.classList.remove('hidden');
+        document.getElementById('view-menu-note-text').textContent = menuText;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const itemsContainer = document.getElementById('view-menu-items');
+      if (items.length === 0) {
+        itemsContainer.innerHTML = `<div class="text-xs text-slate-400 bg-slate-50 px-3 py-3 rounded-xl text-center">暫未收錄個別菜式（人均約 $${restObj?.avgPrice || 50}）</div>`;
+      } else {
+        itemsContainer.innerHTML = items.map(item => `
+          <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl">
+            <div>
+              <div class="text-xs font-bold text-slate-800">${escapeHtml(item.name)}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(item.category)} · ${escapeHtml(item.mood)} · ${'★'.repeat(item.rating)}</div>
+            </div>
+            <span class="text-xs font-black text-orange-600">$${item.price}</span>
+          </div>
+        `).join('');
+      }
+
+      const orderBtn = document.getElementById('view-menu-order-btn');
+      orderBtn.onclick = () => launchOrderUrl(orderUrl, restName);
+      orderBtn.style.backgroundColor = orderUrl ? '#ea580c' : '#cbd5e1';
+
+      document.getElementById('view-menu-modal').classList.remove('hidden');
+    }
+
+    function closeViewMenuModal() {
+      document.getElementById('view-menu-modal').classList.add('hidden');
+    }
+
+    function launchOrderUrl(url, restName) {
+      if (!url) {
+        showToast(`「${restName}」未設定落單連結，請撳「✏️ 編輯」掃描 QR Code！`);
+        return;
+      }
+      const safeUrl = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+      window.open(safeUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // ==================== 相機直接掃描 QR Code ====================
+    function openQrScanner(targetInputId) {
+      if (typeof Html5Qrcode === 'undefined') {
+        showToast('掃描模組載入中，請稍候再試或手動貼上網址');
+        return;
+      }
+      qrTargetInputId = targetInputId;
+      document.getElementById('qr-modal').classList.remove('hidden');
+
+      html5QrScanner = new Html5Qrcode('qr-reader');
+      html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          const inputEl = document.getElementById(qrTargetInputId);
+          if (inputEl) inputEl.value = decodedText.trim();
+          showToast('✅ 成功掃描並填入點餐連結！');
+          closeQrScanner();
+        },
+        () => {}
+      ).catch(() => {
+        showToast('無法開啟相機，請確認已使用 HTTPS 網址並允許相機權限');
+        closeQrScanner();
+      });
+    }
+
+    function closeQrScanner() {
+      document.getElementById('qr-modal').classList.add('hidden');
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(() => {
+          html5QrScanner.clear();
+          html5QrScanner = null;
+        }).catch(() => { html5QrScanner = null; });
+      }
+    }
+
+    // ==================== 儲存「純餐廳」（無需加菜式） ====================
+    function saveRestaurantOnly(keepAdding) {
+      const restaurant = document.getElementById('manual-restaurant').value.trim();
+      const avgPrice = Number(document.getElementById('rest-avg-price').value) || 60;
+      const rating = Number(document.getElementById('rest-rating').value) || 4;
+      const openHours = document.getElementById('manual-open-hours').value.trim();
+      const orderUrl = document.getElementById('manual-order-url').value.trim();
+      const menuText = document.getElementById('manual-menu-text').value.trim();
+
+      if (!restaurant) { showToast('請輸入「餐廳名稱」！'); return; }
+      if (selectedAddDistricts.length === 0) { showToast('請至少剔選一個「地區」！'); return; }
+
+      const existing = restaurants.find(r => r.name === restaurant);
+      if (existing) {
+        existing.districts = [...new Set([...existing.districts, ...selectedAddDistricts])];
+        existing.avgPrice = avgPrice;
+        existing.rating = rating;
+        if (openHours) existing.openHours = openHours;
+        if (orderUrl) existing.orderUrl = orderUrl;
+        if (menuText) existing.menuText = menuText;
+      } else {
+        restaurants.push({
+          id: 'rest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name: restaurant,
+          districts: [...selectedAddDistricts],
+          avgPrice,
+          rating,
+          openHours,
+          orderUrl,
+          menuText,
+          hidden: false,
+          lastVisited: null
+        });
+      }
+
+      foods.forEach(f => {
+        if (f.restaurant === restaurant) {
+          f.districts = [...selectedAddDistricts];
+          if (openHours) f.openHours = openHours;
+          if (orderUrl) f.orderUrl = orderUrl;
+          if (menuText) f.menuText = menuText;
+        }
+      });
+
+      saveAllData();
+      refreshDistrictDropdown(false);
+
+      document.getElementById('manual-restaurant').value = '';
+      document.getElementById('rest-avg-price').value = '';
+      document.getElementById('manual-open-hours').value = '';
+      document.getElementById('manual-order-url').value = '';
+      document.getElementById('manual-menu-text').value = '';
+      selectedAddDistricts = [];
+      renderDistrictPills();
+
+      if (keepAdding) {
+        showToast(`✅ 已儲存餐廳「${restaurant}」，可繼續輸入下一間！`);
+      } else {
+        showToast(`✅ 已儲存餐廳「${restaurant}」！`);
+        setWheelMode('restaurant');
+        switchTab('wheel');
+      }
+    }
+
+    // ==================== 手動新增食物 ====================
+    function addManualFood(keepContext) {
+      const restaurant = restaurantInputMode === 'new'
+        ? document.getElementById('manual-restaurant').value.trim()
+        : document.getElementById('existing-restaurant-select').value.trim();
+
+      const name = document.getElementById('manual-name').value.trim();
+      const price = Number(document.getElementById('manual-price').value) || 50;
+      const category = document.getElementById('manual-category').value;
+      const mood = document.getElementById('manual-mood').value;
+      const rating = Number(document.getElementById('manual-rating').value);
+      const periods = [...document.querySelectorAll('.manual-period:checked')].map(el => el.value);
+      const openHours = document.getElementById('manual-open-hours').value.trim();
+      const orderUrl = document.getElementById('manual-order-url').value.trim();
+      const menuText = document.getElementById('manual-menu-text').value.trim();
+
+      if (!restaurant) { showToast('請輸入或揀選「餐廳名稱」！'); return; }
+      if (selectedAddDistricts.length === 0) { showToast('請至少剔選一個「地區」！'); return; }
+      if (!name) { showToast('請輸入「食物名稱」！'); return; }
+
+      // 同步建立或更新獨立餐廳庫
+      let restObj = restaurants.find(r => r.name === restaurant);
+      if (!restObj) {
+        restaurants.push({
+          id: 'rest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          name: restaurant,
+          districts: [...selectedAddDistricts],
+          avgPrice: price,
+          rating,
+          openHours,
+          orderUrl,
+          menuText,
+          hidden: false,
+          lastVisited: null
+        });
+      } else {
+        restObj.districts = [...selectedAddDistricts];
+        if (openHours) restObj.openHours = openHours;
+        if (orderUrl) restObj.orderUrl = orderUrl;
+        if (menuText) restObj.menuText = menuText;
+      }
+
+      foods.forEach(f => {
+        if (f.restaurant === restaurant) {
+          f.districts = [...selectedAddDistricts];
+          if (openHours) f.openHours = openHours;
+          if (orderUrl) f.orderUrl = orderUrl;
+          if (menuText) f.menuText = menuText;
+        }
+      });
+
+      foods.push({
+        id: 'food_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        restaurant,
+        districts: [...selectedAddDistricts],
+        price,
+        category,
+        mood,
+        rating,
+        periods: periods.length ? periods : ['午餐', '晚餐'],
+        openHours,
+        orderUrl,
+        menuText,
+        hidden: false,
+        lastEaten: null
+      });
+
+      saveAllData();
+      refreshDistrictDropdown(false);
+
+      document.getElementById('manual-name').value = '';
+      document.getElementById('manual-price').value = '';
+
+      if (keepContext) {
+        showToast(`✅ 已儲存「${name}」，可繼續輸入「${restaurant}」下一款！`);
+      } else {
+        if (restaurantInputMode === 'new') {
+          document.getElementById('manual-restaurant').value = '';
+          document.getElementById('manual-open-hours').value = '';
+          document.getElementById('manual-order-url').value = '';
+          document.getElementById('manual-menu-text').value = '';
+          selectedAddDistricts = [];
+          renderDistrictPills();
+        }
+        showToast(`✅ 已儲存「${name}」！`);
+        switchTab('wheel');
+      }
+    }
+
+    // ==================== 美食庫單項食物編輯視窗 ====================
+    function renderEditDistrictPills() {
+      const container = document.getElementById('edit-district-pills');
+      container.innerHTML = districts.map(d => {
+        const isSelected = selectedEditDistricts.includes(d);
+        const bg = isSelected ? '#ea580c' : '#f1f5f9';
+        const color = isSelected ? '#ffffff' : '#475569';
+        return `<button type="button" data-dist="${escapeHtml(d)}" onclick="toggleEditDistrict(this.dataset.dist)" style="background-color:${bg};color:${color};" class="px-2.5 py-1 rounded-full text-[11px] font-semibold">${isSelected ? '✓ ' : ''}${escapeHtml(d)}</button>`;
+      }).join('');
+    }
+
+    function toggleEditDistrict(dist) {
+      if (selectedEditDistricts.includes(dist)) {
+        selectedEditDistricts = selectedEditDistricts.filter(d => d !== dist);
+      } else {
+        selectedEditDistricts.push(dist);
+      }
+      renderEditDistrictPills();
+    }
+
+    function openEditModal(id) {
+      const item = foods.find(f => f.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-food-id').value = item.id;
+      document.getElementById('edit-name').value = item.name;
+      document.getElementById('edit-price').value = item.price;
+      document.getElementById('edit-restaurant').value = item.restaurant;
+      document.getElementById('edit-mood').value = item.mood;
+      document.getElementById('edit-rating').value = String(item.rating || 4);
+      document.getElementById('edit-open-hours').value = item.openHours || '';
+      document.getElementById('edit-order-url').value = item.orderUrl || '';
+      document.getElementById('edit-menu-text').value = item.menuText || '';
+
+      const catSelect = document.getElementById('edit-category');
+      catSelect.innerHTML = categories.map(cat => {
+        const icon = categoryIcons[cat] || '🍴';
+        return `<option value="${escapeHtml(cat)}">${icon} ${escapeHtml(cat)}</option>`;
+      }).join('');
+      catSelect.value = categories.includes(item.category) ? item.category : categories[0];
+
+      selectedEditDistricts = [...(item.districts || [])];
+      renderEditDistrictPills();
+
+      document.querySelectorAll('.edit-period').forEach(cb => {
+        cb.checked = (item.periods || []).includes(cb.value);
+      });
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveEditedFood() {
+      const id = document.getElementById('edit-food-id').value;
+      const item = foods.find(f => f.id === id);
+      if (!item) return;
+
+      const name = document.getElementById('edit-name').value.trim();
+      const restaurant = document.getElementById('edit-restaurant').value.trim();
+      const price = Number(document.getElementById('edit-price').value) || 50;
+      const category = document.getElementById('edit-category').value;
+      const mood = document.getElementById('edit-mood').value;
+      const rating = Number(document.getElementById('edit-rating').value);
+      const periods = [...document.querySelectorAll('.edit-period:checked')].map(el => el.value);
+      const openHours = document.getElementById('edit-open-hours').value.trim();
+      const orderUrl = document.getElementById('edit-order-url').value.trim();
+      const menuText = document.getElementById('edit-menu-text').value.trim();
+
+      if (!name || !restaurant) { showToast('食物名稱同餐廳名稱唔可以留空！'); return; }
+      if (selectedEditDistricts.length === 0) { showToast('請至少保留一個地區！'); return; }
+
+      item.name = name;
+      item.restaurant = restaurant;
+      item.price = price;
+      item.category = category;
+      item.mood = mood;
+      item.rating = rating;
+      item.periods = periods.length ? periods : ['午餐', '晚餐'];
+
+      foods.forEach(f => {
+        if (f.restaurant === restaurant) {
+          f.districts = [...selectedEditDistricts];
+          f.openHours = openHours;
+          f.orderUrl = orderUrl;
+          f.menuText = menuText;
+        }
+      });
+
+      const restObj = restaurants.find(r => r.name === restaurant);
+      if (restObj) {
+        restObj.districts = [...selectedEditDistricts];
+        restObj.openHours = openHours;
+        restObj.orderUrl = orderUrl;
+        restObj.menuText = menuText;
+      }
+
+      saveAllData();
+      refreshDistrictDropdown(false);
+      renderLibrary();
+      renderMenuTab();
+      renderWheel();
+      closeEditModal();
+      showToast(`✅ 已更新「${name}」資料！`);
+    }
+
+    // ==================== 餐廳資料編輯視窗 ====================
+    function renderEditRestDistrictPills() {
+      const container = document.getElementById('edit-rest-district-pills');
+      container.innerHTML = districts.map(d => {
+        const isSelected = selectedEditRestDistricts.includes(d);
+        const bg = isSelected ? '#ea580c' : '#f1f5f9';
+        const color = isSelected ? '#ffffff' : '#475569';
+        return `<button type="button" data-dist="${escapeHtml(d)}" onclick="toggleEditRestDistrict(this.dataset.dist)" style="background-color:${bg};color:${color};" class="px-2.5 py-1 rounded-full text-[11px] font-semibold">${isSelected ? '✓ ' : ''}${escapeHtml(d)}</button>`;
+      }).join('');
+    }
+
+    function toggleEditRestDistrict(dist) {
+      if (selectedEditRestDistricts.includes(dist)) {
+        selectedEditRestDistricts = selectedEditRestDistricts.filter(d => d !== dist);
+      } else {
+        selectedEditRestDistricts.push(dist);
+      }
+      renderEditRestDistrictPills();
+    }
+
+    function openEditRestModal(restName) {
+      const restObj = restaurants.find(r => r.name === restName);
+      if (!restObj) return;
+
+      document.getElementById('edit-rest-original-name').value = restObj.name;
+      document.getElementById('edit-rest-name').value = restObj.name;
+      document.getElementById('edit-rest-avg-price').value = restObj.avgPrice || 60;
+      document.getElementById('edit-rest-rating').value = String(restObj.rating || 4);
+      document.getElementById('edit-rest-open-hours').value = restObj.openHours || '';
+      document.getElementById('edit-rest-order-url').value = restObj.orderUrl || '';
+      document.getElementById('edit-rest-menu-text').value = restObj.menuText || '';
+
+      selectedEditRestDistricts = [...(restObj.districts || [])];
+      renderEditRestDistrictPills();
+      document.getElementById('edit-rest-modal').classList.remove('hidden');
+    }
+
+    function closeEditRestModal() {
+      document.getElementById('edit-rest-modal').classList.add('hidden');
+    }
+
+    function saveEditedRestaurant() {
+      const origName = document.getElementById('edit-rest-original-name').value;
+      const newName = document.getElementById('edit-rest-name').value.trim();
+      const avgPrice = Number(document.getElementById('edit-rest-avg-price').value) || 60;
+      const rating = Number(document.getElementById('edit-rest-rating').value) || 4;
+      const openHours = document.getElementById('edit-rest-open-hours').value.trim();
+      const orderUrl = document.getElementById('edit-rest-order-url').value.trim();
+      const menuText = document.getElementById('edit-rest-menu-text').value.trim();
+
+      if (!newName) { showToast('餐廳名稱唔可以留空！'); return; }
+      if (selectedEditRestDistricts.length === 0) { showToast('請至少保留一個地區！'); return; }
+
+      const restObj = restaurants.find(r => r.name === origName);
+      if (restObj) {
+        restObj.name = newName;
+        restObj.districts = [...selectedEditRestDistricts];
+        restObj.avgPrice = avgPrice;
+        restObj.rating = rating;
+        restObj.openHours = openHours;
+        restObj.orderUrl = orderUrl;
+        restObj.menuText = menuText;
+      }
+
+      foods.forEach(f => {
+        if (f.restaurant === origName) {
+          f.restaurant = newName;
+          f.districts = [...selectedEditRestDistricts];
+          f.openHours = openHours;
+          f.orderUrl = orderUrl;
+          f.menuText = menuText;
+        }
+      });
+
+      saveAllData();
+      refreshDistrictDropdown(false);
+      renderLibrary();
+      renderMenuTab();
+      renderWheel();
+      closeEditRestModal();
+      showToast(`✅ 已更新餐廳「${newName}」資料！`);
+    }
+
+    // ==================== 美食庫與餐廳庫管理 ====================
+    function setLibraryView(view) {
+      libraryView = view;
+      const btnRest = document.getElementById('lib-view-restaurant');
+      const btnAll = document.getElementById('lib-view-all');
+      if (view === 'restaurant') {
+        btnRest.style.backgroundColor = '#ffffff';
+        btnRest.style.color = '#1e293b';
+        btnAll.style.backgroundColor = 'transparent';
+        btnAll.style.color = '#475569';
+      } else {
+        btnAll.style.backgroundColor = '#ffffff';
+        btnAll.style.color = '#1e293b';
+        btnRest.style.backgroundColor = 'transparent';
+        btnRest.style.color = '#475569';
+      }
+      renderLibrary();
+    }
+
+    function updateFoodRating(id, newRating) {
+      const item = foods.find(f => f.id === id);
+      if (item) {
+        item.rating = newRating;
+        saveAllData();
+        renderLibrary();
+      }
+    }
+
+    function toggleFoodHidden(id) {
+      const item = foods.find(f => f.id === id);
+      if (item) {
+        item.hidden = !item.hidden;
+        saveAllData();
+        renderLibrary();
+        showToast(item.hidden ? `已隱藏「${item.name}」` : `已恢復顯示「${item.name}」`);
+      }
+    }
+
+    function toggleRestaurantHidden(restaurantName) {
+      const restObj = restaurants.find(r => r.name === restaurantName);
+      const group = foods.filter(f => f.restaurant === restaurantName);
+      const currentlyHidden = restObj ? restObj.hidden : group.every(f => f.hidden);
+      const nextHidden = !currentlyHidden;
+
+      if (restObj) restObj.hidden = nextHidden;
+      group.forEach(f => f.hidden = nextHidden);
+
+      saveAllData();
+      renderLibrary();
+      showToast(nextHidden ? `已整間隱藏「${restaurantName}」` : `已恢復顯示「${restaurantName}」`);
+    }
+
+    function deleteFood(id) {
+      foods = foods.filter(f => f.id !== id);
+      saveAllData();
+      refreshDistrictDropdown(false);
+      renderLibrary();
+      showToast('已刪除該食物項目');
+    }
+
+    function deleteRestaurant(restaurantName) {
+      restaurants = restaurants.filter(r => r.name !== restaurantName);
+      foods = foods.filter(f => f.restaurant !== restaurantName);
+      saveAllData();
+      refreshDistrictDropdown(false);
+      renderLibrary();
+      renderMenuTab();
+      showToast(`已刪除餐廳「${restaurantName}」`);
+    }
+
+    function quickAddToRestaurant(restaurantName) {
+      switchTab('add');
+      setAddEntryType('with_dish');
+      setRestaurantInputMode('existing');
+      const select = document.getElementById('existing-restaurant-select');
+      select.value = restaurantName;
+      onSelectExistingRestaurant();
+      document.getElementById('manual-name').focus();
+    }
+
+    function renderFoodCard(item) {
+      const starsHtml = [1, 2, 3, 4, 5].map(s =>
+        `<button type="button" onclick="updateFoodRating('${item.id}', ${s})" style="color:${s <= item.rating ? '#fbbf24' : '#e2e8f0'}" class="text-sm">★</button>`
+      ).join('');
+
+      return `
+        <div class="flex items-center justify-between p-2.5 rounded-xl border ${item.hidden ? 'bg-slate-50 border-slate-200 opacity-60' : 'bg-white border-slate-100'}">
+          <div class="space-y-0.5 min-w-0 pr-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.name)}</span>
+              ${item.hidden ? '<span class="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-600 rounded shrink-0">已隱藏</span>' : ''}
+            </div>
+            <div class="text-[11px] text-slate-400 truncate">
+              ${libraryView === 'all' ? `${escapeHtml(item.restaurant)} (${escapeHtml((item.districts || []).join('/'))}) · ` : ''}${escapeHtml(item.category)} · $${item.price} · ${escapeHtml(item.mood)}
+            </div>
+            <div class="flex items-center gap-0.5 pt-0.5">${starsHtml}</div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="openEditModal('${item.id}')" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-amber-50 text-amber-700">
+              ✏️
+            </button>
+            <button type="button" onclick="toggleFoodHidden('${item.id}')" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600">
+              ${item.hidden ? '👁️' : '🙈'}
+            </button>
+            <button type="button" onclick="deleteFood('${item.id}')" class="px-2 py-1 rounded-lg text-[11px] font-medium bg-rose-50 text-rose-600">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLibrary() {
+      const container = document.getElementById('library-list');
+      const kw = (document.getElementById('library-search').value || '').trim().toLowerCase();
+
+      if (libraryView === 'all') {
+        const filteredFoods = foods.filter(f =>
+          !kw ||
+          f.name.toLowerCase().includes(kw) ||
+          f.restaurant.toLowerCase().includes(kw) ||
+          (f.districts || []).some(d => d.toLowerCase().includes(kw))
+        );
+        if (filteredFoods.length === 0) {
+          container.innerHTML = `
+            <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 space-y-2">
+              <div class="text-3xl">🍜</div>
+              <div class="text-xs font-bold text-slate-600">暫時未有個別菜式資料</div>
+              <div class="text-[11px] text-slate-400">可切換至「按餐廳」查看純餐廳名單，或去「➕ 新增」加菜式！</div>
+            </div>
+          `;
+          return;
+        }
+        container.innerHTML = filteredFoods.map(renderFoodCard).join('');
+        return;
+      }
+
+      const filteredRests = restaurants.filter(r => {
+        if (!kw) return true;
+        const restFoods = foods.filter(f => f.restaurant === r.name);
+        return r.name.toLowerCase().includes(kw) ||
+          (r.districts || []).some(d => d.toLowerCase().includes(kw)) ||
+          restFoods.some(f => f.name.toLowerCase().includes(kw));
+      });
+
+      if (filteredRests.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 space-y-2">
+            <div class="text-3xl">🍽️</div>
+            <div class="text-xs font-bold text-slate-600">美食庫與餐廳庫暫時未有資料</div>
+            <div class="text-[11px] text-slate-400">去「➕ 新增」建立你鍾意嘅餐廳或菜式吧！</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredRests.map(restObj => {
+        const restName = restObj.name;
+        const items = foods.filter(f => f.restaurant === restName);
+        const isHidden = restObj.hidden;
+        const restDistricts = (restObj.districts || []).join(' / ');
+        const openHours = restObj.openHours || '';
+        const openInfo = evaluateRestaurantOpenStatus(openHours);
+        const escapedRest = escapeHtml(restName);
+
+        return `
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 space-y-2.5 ${isHidden ? 'opacity-70' : ''}">
+            <div class="flex items-start justify-between border-b border-slate-100 pb-2 gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-sm font-bold text-slate-800">${escapedRest}</span>
+                  ${openHours ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${openInfo.status === 'open' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">${openInfo.label}</span>` : ''}
+                  ${isHidden ? '<span class="text-[10px] px-1.5 py-0.5 bg-slate-200 text-slate-600 rounded">已隱藏</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">📍 ${escapeHtml(restDistricts)} · 人均 $${restObj.avgPrice || 50} · ${items.length} 款菜式</div>
+                ${openHours ? `<div class="text-[11px] font-medium text-blue-600 mt-0.5">⏰ ${escapeHtml(openHours)}</div>` : ''}
+              </div>
+              <div class="flex items-center gap-1 shrink-0 flex-wrap justify-end">
+                <button type="button" data-rest="${escapedRest}" onclick="openEditRestModal(this.dataset.rest)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-700">
+                  ✏️
+                </button>
+                <button type="button" data-rest="${escapedRest}" onclick="quickAddToRestaurant(this.dataset.rest)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-orange-50 text-orange-600">
+                  ＋加菜
+                </button>
+                <button type="button" data-rest="${escapedRest}" onclick="toggleRestaurantHidden(this.dataset.rest)" class="px-2 py-1 rounded-lg text-[11px] font-semibold ${isHidden ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                  ${isHidden ? '恢復' : '隱藏'}
+                </button>
+                <button type="button" data-rest="${escapedRest}" onclick="deleteRestaurant(this.dataset.rest)" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-600">
+                  刪
+                </button>
+              </div>
+            </div>
+            ${items.length > 0 ? `<div class="space-y-2">${items.map(renderFoodCard).join('')}</div>` : '<div class="text-[11px] text-slate-400 py-1">此餐廳暫未加入個別菜式（可直接用於「🏪 轉餐廳模式」）</div>'}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 備份匯出與還原 ====================
+    function exportBackupData() {
+      const payload = JSON.stringify({ foods, restaurants, categories, categoryIcons, districts });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload)
+          .then(() => showToast('✅ 備份碼已複製到剪貼簿！請貼去備忘錄保存'))
+          .catch(() => prompt('請全選複製以下備份碼：', payload));
+      } else {
+        prompt('請全選複製以下備份碼：', payload);
+      }
+    }
+
+    function openImportModal() {
+      document.getElementById('import-json-input').value = '';
+      document.getElementById('import-modal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('import-modal').classList.add('hidden');
+    }
+
+    function confirmImportData() {
+      const raw = document.getElementById('import-json-input').value.trim();
+      if (!raw) { showToast('請貼上備份碼！'); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.foods)) foods = parsed.foods;
+        if (Array.isArray(parsed.restaurants)) restaurants = parsed.restaurants;
+        if (Array.isArray(parsed.categories)) categories = parsed.categories;
+        if (parsed.categoryIcons) categoryIcons = parsed.categoryIcons;
+        if (Array.isArray(parsed.districts)) districts = parsed.districts;
+        syncRestaurantsFromFoods();
+        saveAllData();
+        renderCategoryUI();
+        renderDistrictPills();
+        refreshDistrictDropdown(false);
+        renderLibrary();
+        renderMenuTab();
+        renderSortLists();
+        renderWheel();
+        closeImportModal();
+        showToast(`✅ 成功還原 ${restaurants.length} 間餐廳及 ${foods.length} 項菜式資料！`);
+      } catch (e) {
+        showToast('備份碼格式唔正確，請檢查有冇漏字！');
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
